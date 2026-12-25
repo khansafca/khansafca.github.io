@@ -1,11 +1,16 @@
-# Khansa Farras Callista Armandsyah - Portfolio
+# The Career Delivery Box — starter kit
 
-Interactive portfolio: a parcel box that opens to a folder of work. Still a work in progress.
+Unzip into your empty `career-box` repository, then open the folder in VS Code and start Claude Code.
 
-Live: https://khansafca.github.io
-
-- `index.html` - the whole site (styles and scripts are inside it)
-- `img/` - photos, page designs and decorative elements
-
-To rearrange the box or the folder pages, open the site with `#edit` at the end of the address,
-make changes, press **save to website**, and upload the downloaded `index.html` here in place of the old one.
+- `CLAUDE.md` — rules Claude Code reads at the start of every session
+- `prompts/00-master-prompt.md` — paste first, in plan mode
+- `prompts/01` … `10` — paste one phase at a time
+- `src/content/portfolio.ts` — every word on the site (fix the TODOs)
+- `src/content/files.ts` — what the USB drive and Download CV show
+- `docs/brief.md` — the idea, objects, moodboard notes, photos still needed
+- `docs/figma-links.md` — paste your Figma frame links here
+- `docs/asset-prompts.md` — Higgsfield prompts for objects and textures
+- `docs/not-ai-checklist.md` — the polish checklist
+- `docs/moodboard/` — your references
+- `public/assets/legacy/` — all images from the current site
+- `.github/workflows/deploy.yml` — publishes to GitHub Pages on every push to main

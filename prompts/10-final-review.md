@@ -1,0 +1,2 @@
+Phase 10 — final review.
+Act as a recruiter who has 30 seconds. Open the site fresh and report: how long until you could find the CV, the email and one project result; anything confusing; anything broken. Then check every link, every download, the 404 behaviour, the page title, the description and the share image (Open Graph). Check there is no text anywhere that is not from portfolio.ts. Fix what you find, build, and give me the commit and push commands.
