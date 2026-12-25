@@ -5,5 +5,5 @@ export type PortfolioFile = { id: string; label: string; path: string; kind: 'cv
 
 export const files: PortfolioFile[] = [
   { id: 'cv', label: 'CV — Khansa Farras Callista Armandsyah', path: 'files/cv-khansa.pdf', kind: 'cv', available: false },
-  { id: 'cert-xquisite', label: 'Data Analytics Training — PT Xquisite AI', path: 'assets/legacy/cert1.jpg', kind: 'certificate', available: true },
+  { id: 'cert-xquisite', label: 'Data Analytics Training — PT Xquisite AI', path: 'files/certificate-xquisite.jpg', kind: 'certificate', available: true },
 ];

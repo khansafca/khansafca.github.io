@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+/* Only the nine palette colours and four fonts exist; Tailwind's defaults are removed. */
+@theme {
+  --color-*: initial;
+  --color-kraft: #f3e8da;
+  --color-wine: #6b1f27;
+  --color-cocoa: #3b2419;
+  --color-ink: #0c0c00;
+  --color-slate: #696a70;
+  --color-walnut: #6b4a32;
+  --color-linen: #e8ddd2;
+  --color-brass: #b08a4d;
+  --color-olive: #556149;
+
+  --font-*: initial;
+  --font-script: 'Pinyon Script', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-typed: 'Special Elite', 'Courier New', monospace;
+  --font-ui: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-kraft font-serif text-lg font-medium text-cocoa;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+  }
+}

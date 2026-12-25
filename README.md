@@ -1,6 +1,7 @@
-# The Career Delivery Box — starter kit
+# The Career Delivery Box
 
-Unzip into your empty `career-box` repository, then open the folder in VS Code and start Claude Code.
+Khansa's portfolio. `npm install` once, then `npm run dev` to see it locally and `npm run build` to build it.
+Work happens on the `career-box` branch; pushing to `main` publishes the site.
 
 - `CLAUDE.md` — rules Claude Code reads at the start of every session
 - `prompts/00-master-prompt.md` — paste first, in plan mode

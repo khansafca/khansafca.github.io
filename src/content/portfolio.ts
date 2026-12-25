@@ -79,6 +79,7 @@ export type Project = {
   title: string;
   tags: string[];
   description: string;
+  descriptionLang?: string; // set when the text is not in English, so screen readers pronounce it correctly
   stats?: { value: string; label: string }[];
   results?: { heading: string; note?: string; items: { label: string; value: string }[] }[];
   visuals?: { src: string; caption: string }[];
@@ -141,6 +142,7 @@ export const projects: Project[] = [
     tags: ['Python', 'NLP', 'Machine Learning', 'JavaScript', 'WhatsApp'], // TODO: copied from the chatbot on the folder page; check these
     description:
       'SiMoDIS Auto RPA adalah aplikasi otomasi (RPA) untuk memvalidasi dan mengoreksi data transaksi SWIFT MT103 di portal pelaporan SIMODIS Bank Indonesia. Aplikasi ini login sendiri, mengunduh data harian, mencari transaksi valas yang gagal validasi, membuat file koreksi mass upload, mengunggahnya kembali, lalu mengulang sampai tidak ada error tersisa. Semua bisa dipantau lewat dashboard lokal secara real-time.',
+    descriptionLang: 'id',
     todo: ['Description is in Indonesian; keep or translate to English', 'Check the tool tags'],
   },
   {
@@ -221,4 +223,26 @@ export const ui = {
   skip: 'Skip animation',
   viewAsList: 'View as list',
   hint: 'Everything in the box is clickable — try the folder or the laptop.',
+};
+
+// Section titles and small field labels used on the "View as list" page and, later, in the box.
+export const sections = {
+  about: 'About Me',
+  work: 'Work Experience',
+  projects: 'Projects',
+  education: 'Education',
+  organizations: 'Organizations',
+  committees: 'Committees & Events',
+  programs: 'Programs Outside University',
+  contact: 'Contact',
+  files: 'Files',
+};
+
+export const labels = {
+  email: 'Email',
+  whatsapp: 'WhatsApp',
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+  tools: 'Tools',
+  gpa: 'GPA',
 };

@@ -16,7 +16,7 @@ Read docs/brief.md for the full idea and prompts/00-master-prompt.md for the spe
 
 ## Stack
 Vite + React + TypeScript, Tailwind, React Three Fiber + drei, Framer Motion, Lucide React.
-GitHub Pages via .github/workflows/deploy.yml. `base` in vite.config.ts is '/career-box/' until the repo is renamed to khansafca.github.io, then '/'.
+GitHub Pages via .github/workflows/deploy.yml. `base` in vite.config.ts is '/' because the repo is khansafca.github.io. Work on the `career-box` branch; pushing to `main` replaces the live site.
 
 ## Commands
 - `npm run dev` — local site
