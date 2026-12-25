@@ -1,4 +1,4 @@
-Read CLAUDE.md, docs/brief.md, docs/figma-links.md and src/content/portfolio.ts before anything else. Then make a plan only. Do not write code until I approve the plan.
+Read CLAUDE.md, docs/brief.md, docs/reference/README.md, src/content/objects.ts, src/content/layout.ts and src/content/portfolio.ts before anything else. Then make a plan only. Do not write code until I approve the plan.
 
 PROJECT
 "The Career Delivery Box", the personal portfolio of Khansa Farras Callista Armandsyah (Data Analyst & Scientist, Machine Learning Engineer).
@@ -16,7 +16,7 @@ VISUAL DIRECTION
 - Palette only: #F3E8DA #6B1F27 #3B2419 #0C0C00 #696A70 #6B4A32 #E8DDD2 #B08A4D #556149.
 - Fonts: Pinyon Script (headings, sparingly), Cormorant Garamond (body), Special Elite (typed labels, tags), Hanken Grotesk (UI controls and small captions).
 - Warm editorial stationery. Realistic packaging. Soft daylight from the top-left, the same for every object and shadow.
-- Follow the Figma frames in docs/figma-links.md for layout and positions. Read them with the Figma MCP. If code and Figma disagree, Figma wins; ask me if Figma is missing something.
+- Object positions come from src/content/layout.ts, first estimated from the reference images in docs/reference/ and then arranged by me in the /#edit layout editor. The reference images are AI-made: copy their arrangement, light and mood, never their distortions.
 - Objects are photo cutouts from public/assets/objects/ placed on planes inside the 3D box at real-world scale, slightly rotated, overlapping like packed items. Never an even grid.
 
 SCENE 1 — ARRIVAL

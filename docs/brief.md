@@ -39,6 +39,9 @@ Recruiters and hiring managers in banking, data and ML roles. They are busy. The
 | 13 | Layered folder with papers and clips, minimal dark surround |
 | 14 | Green folder collage with stamps and postcards |
 
+## Layout reference (docs/reference)
+Three images made in ChatGPT show how the open box should look on each screen: desktop.png (1440×900), tablet.png (834×1194) and phone.png (390×844). They guide arrangement, light and mood only. The real positions live in src/content/layout.ts and are adjusted in the /#edit editor.
+
 ## Fonts (same as the current site)
 - Pinyon Script: big section titles ("About Me", "Work Experience", "Projects")
 - Cormorant Garamond: body text

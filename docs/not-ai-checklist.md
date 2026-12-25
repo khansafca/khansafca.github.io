@@ -5,7 +5,7 @@ Claude Code: check the site against every rule below in phase 9. Khansa: check i
 ## Assets
 - Real photos of Khansa's own items wherever possible (name tag, glasses, notebook, business card). Generated images only for what she does not own.
 - Every object photographed or generated from straight above, soft daylight from the top-left, same white balance. One light direction for the whole scene.
-- No generated text anywhere. Labels, stamps, barcodes and screen text are typed with real fonts in code or Figma.
+- No generated text anywhere. Labels, stamps, barcodes and screen text are typed with real fonts in code.
 - Inspect every generated image at 100 %: warped logos, melted keys on the laptop, extra earphone tips, wrong number of shirt buttons, nonsense letters. Regenerate or retouch.
 - Real logos only from official files (UNJ, Bank Mandiri), used small and only where they belong (the diploma, the name tag).
 

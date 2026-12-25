@@ -9,7 +9,9 @@ Work happens on the `career-box` branch; pushing to `main` publishes the site.
 - `src/content/portfolio.ts` — every word on the site (fix the TODOs)
 - `src/content/files.ts` — what the USB drive and Download CV show
 - `docs/brief.md` — the idea, objects, moodboard notes, photos still needed
-- `docs/figma-links.md` — paste your Figma frame links here
+- `docs/reference/` — layout reference images made in ChatGPT (desktop, tablet, phone)
+- `src/content/objects.ts` — the 14 objects: name, real size, image file, clickable or not
+- `src/content/layout.ts` — where each object sits; edit by dragging at `/#edit` while `npm run dev` runs
 - `docs/asset-prompts.md` — Higgsfield prompts for objects and textures
 - `docs/not-ai-checklist.md` — the polish checklist
 - `docs/moodboard/` — your references
