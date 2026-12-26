@@ -31,6 +31,7 @@ export const shipping = {
   from: 'Khansa Farras Callista Armandsyah',
   fromCity: 'Bekasi, Indonesia',
   reference: 'KFCA-2026-001', // TODO: Khansa can change this to any reference she likes
+  labels: { to: 'To', from: 'From', reference: 'Ref. no.' },
   sticker: 'HANDLE WITH CARE',
   instruction: 'A little package of possibilities. Click to unpack.',
 };
