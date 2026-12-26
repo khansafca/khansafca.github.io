@@ -11,15 +11,13 @@ Recruiters and hiring managers in banking, data and ML roles. They are busy. The
 ## Objects and what they hold
 | Object | Interaction | Content (portfolio.ts) |
 |---|---|---|
-| Document folder | opens, tabbed papers fan out | about, work, education, organizations, committees, programs, certifications, CV |
+| Document folder | opens, tabbed papers fan out | about, work, education, organizations, committees, programs, certifications, CV, thankYou (last paper) |
 | Laptop | wakes, camera swings to the front, desktop | projects |
-| Smartphone | lifts, lights up | contact |
+| Smartphone | lifts, lights up | contact, one short thankYou line |
 | Business card | flips | profile + contact + .vcf |
 | Name tag on lanyard | swings | nameTag, interests |
-| Diploma | unrolls | education |
-| Envelope | seal breaks, letter slides out | thankYou |
 | USB drive | file explorer | files.ts |
-| Shirt and tie, notebook, pen, glasses, earphones, sticky notes | hover label only | none yet |
+| Shirt and tie, glasses, earphones, pen | hover label only | none yet |
 
 ## Moodboard (docs/moodboard)
 | File | What to take from it |

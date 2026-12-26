@@ -30,16 +30,15 @@ SCENE 2 — UNPACKING
 - A Skip button is visible from the first frame and jumps straight to the open box.
 
 SCENE 3 — INSIDE THE BOX
-Objects: laptop, document folder, smartphone, business card, name tag on a lanyard, folded white shirt with a necktie, notebook, pen, eyeglasses, wireless earphones, sticky notes, sealed envelope, USB flash drive, rolled diploma.
+Objects: laptop, document folder, smartphone, business card, name tag on a lanyard, folded white shirt with a necktie, eyeglasses, earphones, pen, USB flash drive. Exactly these 10.
+- Every object uses its image. Code only draws real text inside the areas measured in src/content/objects.ts (laptop screen, phone screen, back of the business card) and the folder's papers. The name tag's photo and text stay exactly as they are in nametag.webp; never draw over them.
 - Hover: object lifts slightly, its shadow grows, a small typed label names it.
 - Clickable (each with its own interaction):
-  • Document folder → folder opens, tabbed papers slide out: About Me, Work Experience, Education, Organizations, Committees & Events, Programs Outside University, Certifications, Download CV. Each paper opens in a clean reading view.
+  • Document folder → folder opens, tabbed papers slide out: About Me, Work Experience, Education, Organizations, Committees & Events, Programs Outside University, Certifications, Download CV, Thank You (always the last paper). Each paper opens in a clean reading view.
   • Laptop → screen wakes, then the camera swings from the top-down view to sitting in front of the laptop. The screen shows a desktop (drei <Html transform>) with one folder per project in portfolio.ts. Each opens a case-study window: title, organisation, problem, what I built, tools, results (only figures already in portfolio.ts), visuals, links. A close button returns the camera to the top-down view.
-  • Smartphone → phone lifts and lights up with a contact screen: WhatsApp, email, LinkedIn, GitHub, all working links.
+  • Smartphone → phone lifts and lights up with a contact screen: WhatsApp, email, LinkedIn, GitHub, all working links, and one short thank-you line from portfolio.ts.
   • Business card → flips to the back: name, title, tagline, email, LinkedIn, "Save contact" (generates a .vcf).
-  • Name tag → swings on its lanyard and shows "Hi, my name is Khansa" plus her interests.
-  • Diploma → unrolls to show her education.
-  • Envelope → wax seal breaks and the thank-you letter slides out.
+  • Name tag → swings on its lanyard and shows nametag.webp up close, unchanged, with "Hi, my name is Khansa" and her interests as real text beside it.
   • USB drive → a small file explorer listing only files that exist in public/files/.
 - The other objects are hover-label only until content exists.
 

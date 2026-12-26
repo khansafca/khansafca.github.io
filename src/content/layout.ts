@@ -1,74 +1,60 @@
-// Where each object sits in the box, per screen size.
-// x, y = the object's centre, in % of the box interior (0 = left/top wall, 100 = right/bottom wall)
-// w    = the object's width, in % of the box interior width (height follows the image's proportions)
-// rot  = rotation in degrees (positive = clockwise)
+// Where each object sits in the box, per screen size. The /#edit editor rewrites this file on Save.
+// x, y = the object's centre, in % of the box floor (0 = left/top wall, 100 = right/bottom wall)
+// w    = the object's width, in % of the floor width (height follows the image)
+// rot  = rotation in degrees (positive = clockwise), added to any tilt already in the photo
 // z    = stacking order (higher sits on top)
-//
-// Desktop values were measured from docs/reference/desktop-draft.png (the first ChatGPT image).
-// notebook, sticky, envelope and diploma are not in that image, so they are tucked under or on top of others as a start.
-// Tablet and phone are first guesses. Arrange all three in the /#edit editor; Save rewrites this file.
 
 import type { ObjectId } from './objects';
+import type { Screen } from './scene';
 
 export type Placement = { x: number; y: number; w: number; rot: number; z: number };
 export type ScreenLayout = { boxCm: [number, number]; objects: Record<ObjectId, Placement> };
+export type Layout = Record<Screen, ScreenLayout>;
 
-export const layout: Record<'desktop' | 'tablet' | 'phone', ScreenLayout> = {
+export const layout: Layout = {
   desktop: {
-    boxCm: [50, 35],
+    boxCm: [50, 37.7],
     objects: {
-      laptop:    { x: 27.5, y: 22.5, w: 55,   rot: -2, z: 3 },
-      shirt:     { x: 76.5, y: 18.5, w: 41.5, rot: 1,  z: 1 },
-      glasses:   { x: 87,   y: 32,   w: 23,   rot: 4,  z: 6 },
-      nametag:   { x: 51.5, y: 48,   w: 21,   rot: -3, z: 7 },
-      phone:     { x: 10.5, y: 72,   w: 15.5, rot: -3, z: 5 },
-      card:      { x: 29,   y: 70,   w: 20,   rot: -4, z: 5 },
-      earphones: { x: 26,   y: 88,   w: 12,   rot: 6,  z: 5 },
-      usb:       { x: 43,   y: 91,   w: 14,   rot: 5,  z: 5 },
-      pen:       { x: 59,   y: 76,   w: 3.2,  rot: -6, z: 6 },
-      folder:    { x: 80,   y: 62,   w: 39,   rot: 1,  z: 4 },
-      notebook:  { x: 61,   y: 30,   w: 22,   rot: 8,  z: 0 },
-      sticky:    { x: 88,   y: 82,   w: 12,   rot: -6, z: 8 },
-      envelope:  { x: 72,   y: 52,   w: 30,   rot: -3, z: 2 },
-      diploma:   { x: 40,   y: 61,   w: 50,   rot: 3,  z: 1 },
+      laptop:    { x: 27.4,  y: 22.5,  w: 55.6,  rot: 1,     z: 3 },
+      folder:    { x: 77.7,  y: 64.3,  w: 36,    rot: 1,     z: 4 },
+      phone:     { x: 10,    y: 73.5,  w: 17.9,  rot: 1,     z: 5 },
+      card:      { x: 28.2,  y: 65.3,  w: 22.8,  rot: -9.1,  z: 6 },
+      nametag:   { x: 51.9,  y: 47.7,  w: 23,    rot: 0,     z: 9 },
+      shirt:     { x: 76.8,  y: 22.7,  w: 42.4,  rot: 0,     z: 1 },
+      glasses:   { x: 84.7,  y: 27.3,  w: 23.5,  rot: 2.5,   z: 10 },
+      earphones: { x: 26.8,  y: 85.6,  w: 15.8,  rot: 0,     z: 2 },
+      pen:       { x: 59.1,  y: 76.7,  w: 5.9,   rot: 2,     z: 8 },
+      usb:       { x: 42.7,  y: 92.8,  w: 15.5,  rot: -3.5,  z: 7 },
     },
   },
   tablet: {
-    boxCm: [35, 50],
+    boxCm: [35, 63.2],
     objects: {
-      laptop:    { x: 48,   y: 17,   w: 84,   rot: -2, z: 3 },
-      folder:    { x: 28,   y: 52,   w: 50,   rot: -2, z: 4 },
-      shirt:     { x: 73,   y: 47,   w: 50,   rot: 2,  z: 2 },
-      glasses:   { x: 76,   y: 38,   w: 30,   rot: 5,  z: 6 },
-      nametag:   { x: 55,   y: 66,   w: 24,   rot: -4, z: 7 },
-      notebook:  { x: 82,   y: 66,   w: 32,   rot: 6,  z: 3 },
-      sticky:    { x: 38,   y: 72,   w: 20,   rot: -7, z: 6 },
-      phone:     { x: 13,   y: 84,   w: 20,   rot: -3, z: 5 },
-      card:      { x: 34,   y: 86,   w: 26,   rot: -5, z: 5 },
-      earphones: { x: 55,   y: 85,   w: 16,   rot: 8,  z: 5 },
-      usb:       { x: 70,   y: 91,   w: 19,   rot: 4,  z: 5 },
-      pen:       { x: 88,   y: 84,   w: 4.5,  rot: -10, z: 6 },
-      envelope:  { x: 74,   y: 79,   w: 46,   rot: -2, z: 4 },
-      diploma:   { x: 50,   y: 33,   w: 82,   rot: 1,  z: 2 },
+      laptop:    { x: 48.4,  y: 15.2,  w: 84,    rot: 3,     z: 1 },
+      folder:    { x: 28.9,  y: 54.5,  w: 52,    rot: 2,     z: 5 },
+      phone:     { x: 83.6,  y: 84.9,  w: 26,    rot: 2,     z: 2 },
+      card:      { x: 23.4,  y: 80.1,  w: 33,    rot: 2,     z: 4 },
+      nametag:   { x: 58.5,  y: 57.7,  w: 33,    rot: -8.6,  z: 9 },
+      shirt:     { x: 68.6,  y: 41.1,  w: 60,    rot: 2,     z: 3 },
+      glasses:   { x: 81.4,  y: 62.9,  w: 33,    rot: 10.8,  z: 10 },
+      earphones: { x: 48.8,  y: 90.1,  w: 23,    rot: 61,    z: 6 },
+      pen:       { x: 10.1,  y: 64.4,  w: 8.4,   rot: 3.2,   z: 8 },
+      usb:       { x: 17.7,  y: 92.7,  w: 22,    rot: -2,    z: 7 },
     },
   },
   phone: {
-    boxCm: [35, 50],
+    boxCm: [35, 63.2],
     objects: {
-      laptop:    { x: 48,   y: 17,   w: 86,   rot: -2, z: 3 },
-      folder:    { x: 28,   y: 52,   w: 52,   rot: -2, z: 4 },
-      shirt:     { x: 73,   y: 47,   w: 52,   rot: 2,  z: 2 },
-      glasses:   { x: 76,   y: 38,   w: 32,   rot: 5,  z: 6 },
-      nametag:   { x: 55,   y: 66,   w: 26,   rot: -4, z: 7 },
-      notebook:  { x: 82,   y: 66,   w: 34,   rot: 6,  z: 3 },
-      sticky:    { x: 38,   y: 72,   w: 22,   rot: -7, z: 6 },
-      phone:     { x: 14,   y: 84,   w: 22,   rot: -3, z: 5 },
-      card:      { x: 35,   y: 86,   w: 28,   rot: -5, z: 5 },
-      earphones: { x: 56,   y: 85,   w: 18,   rot: 8,  z: 5 },
-      usb:       { x: 71,   y: 91,   w: 20,   rot: 4,  z: 5 },
-      pen:       { x: 88,   y: 84,   w: 5,    rot: -10, z: 6 },
-      envelope:  { x: 74,   y: 79,   w: 48,   rot: -2, z: 4 },
-      diploma:   { x: 50,   y: 33,   w: 84,   rot: 1,  z: 2 },
+      laptop:    { x: 48.6,  y: 14.8,  w: 84,    rot: 3,     z: 1 },
+      folder:    { x: 30,    y: 57.4,  w: 52,    rot: 2,     z: 3 },
+      phone:     { x: 82.4,  y: 82.4,  w: 26,    rot: 0.7,   z: 4 },
+      card:      { x: 22,    y: 84.2,  w: 33,    rot: 2,     z: 6 },
+      nametag:   { x: 60,    y: 55.9,  w: 33,    rot: -3.9,  z: 9 },
+      shirt:     { x: 67.5,  y: 41.9,  w: 60,    rot: 2,     z: 2 },
+      glasses:   { x: 78,    y: 60,    w: 33,    rot: 4,     z: 10 },
+      earphones: { x: 54,    y: 90.2,  w: 23,    rot: 82.3,  z: 5 },
+      pen:       { x: 13.8,  y: 66.7,  w: 8.4,   rot: 1.1,   z: 8 },
+      usb:       { x: 23.1,  y: 92.9,  w: 22,    rot: -2,    z: 7 },
     },
   },
 };

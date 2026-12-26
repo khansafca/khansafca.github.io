@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { profile } from './src/content/portfolio.ts';
+import { layoutSaver } from './src/editor/plugin.ts';
 
 // This repo is khansafca.github.io, so the site is served from the root.
 // If it ever moves to a repo called career-box, change this to '/career-box/'.
@@ -58,7 +59,7 @@ function pageMeta(): Plugin {
 
 export default defineConfig(({ isSsrBuild }) => ({
   base,
-  plugins: [react(), tailwindcss(), publicFiles(), pageMeta()],
+  plugins: [react(), tailwindcss(), publicFiles(), pageMeta(), layoutSaver(root)],
   build: {
     copyPublicDir: !isSsrBuild,
     rollupOptions: isSsrBuild

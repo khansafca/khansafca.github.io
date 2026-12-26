@@ -36,3 +36,6 @@ dist/
 .trae/
 /data/
 skills-lock.json
+
+# full-size source photos, never published
+originals/

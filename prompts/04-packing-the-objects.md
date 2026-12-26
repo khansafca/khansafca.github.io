@@ -1,6 +1,7 @@
 Phase 4 — pack the box, and the layout editor.
-Read src/content/objects.ts and src/content/layout.ts. Place all 14 objects inside the box using layout.ts for the current screen size (desktop, tablet or phone): x and y are the object's centre as a percentage of the box interior, w its width as a percentage of the interior width, rot in degrees, z the stacking order.
-If an object's image is missing from public/assets/objects/, draw a placeholder: a rounded rectangle at the object's real-world proportions (objects.ts), in a muted tone from the palette, with its label typed in Special Elite. Replacing the placeholder must only need the PNG to be added.
+Read src/content/objects.ts and src/content/layout.ts. Place all 10 objects inside the box using layout.ts for the current screen size (desktop, tablet or phone): x and y are the object's centre as a percentage of the box interior, w its width as a percentage of the interior width, rot in degrees, z the stacking order.
+If an object's image is missing from public/assets/objects/, draw a placeholder: a rounded rectangle at the object's real-world proportions (objects.ts), in a muted tone from the palette, with its label typed in Special Elite. Replacing the placeholder must only need the WebP to be added.
+The box photo and the floor position come from src/content/scene.ts. The name tag is shown exactly as in nametag.webp.
 Objects sit at slightly different heights by z; each casts a soft shadow from the top-left light.
 Hover: lift, bigger softer shadow, a typed label naming the object. Only clickable objects get the pointer cursor, keyboard focus and a real accessible button.
 Add the one-time hint and the full HR shortcut bar.
