@@ -5,6 +5,8 @@ import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, us
 import { fitToCorners } from '../box/project';
 import { objects } from '../content/objects';
 import { inTheBox, profile, ui } from '../content/portfolio';
+import { Glass, GlassButton, spring, Swap } from '../controls/Glass';
+import { PageNumbers } from '../controls/PageNumbers';
 import { assetUrl } from '../lib/assets';
 import type { Sound } from '../scene/sound';
 import { Contents, GoTo } from '../sections/pieces';
@@ -15,7 +17,6 @@ import { print } from './print';
 import { Scene, type View } from './Scene';
 
 type Step = 'coming' | 'closed' | 'opening' | 'open' | 'leaving';
-const plastic = 'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 px-3 hover:bg-wine disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent aria-pressed:bg-wine focus-visible:outline-kraft focus-visible:-outline-offset-4';
 
 function has3D() {
   try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
@@ -114,6 +115,8 @@ export default function Binder({ from, width, height, still, onClose, onSound, o
   const shownFaces = step !== 'open' || (fan && gl) ? [] : spread ? [at * 2, at * 2 + 1] : [at];
   const current = shownFaces.length ? shownFaces.map((face) => pages[face]).filter(Boolean) : spread ? [pages[at * 2], pages[at * 2 + 1]].filter(Boolean) : [pages[at]];
   const title = [...new Set(current.map(titleOf))].join(' · ');
+  const titleAt = (page: number) => [...new Set((spread ? pages.slice(page * 2 - 2, page * 2) : [pages[page - 1]]).map(titleOf))].join(' · ');
+  const numbers = width >= 760; // phones have room for the title only
 
   /** Lays the HTML pages and the tab buttons exactly over the 3D binder. */
   const align = useCallback(() => {
@@ -214,6 +217,7 @@ export default function Binder({ from, width, height, still, onClose, onSound, o
     setAt(book.at);
     if (gl) wake();
   };
+  const leaf = (to: number) => { if (fan) toggleFan(false); turnTo(to); };
   const toChapter = (i: number) => { if (starts[i] >= 0) { if (fan) toggleFan(false); turnTo(atPage(starts[i])); } };
   const toggleFan = (on = !fan) => {
     if (step !== 'open') return;
@@ -432,16 +436,29 @@ export default function Binder({ from, width, height, still, onClose, onSound, o
 
       {step === 'open' && (
         <div data-keep className="absolute inset-x-0 bottom-2 z-20 flex justify-center">
-          <div className="flex max-w-full items-center bg-cocoa font-ui text-base font-medium text-kraft shadow-[2px_4px_10px_rgb(12_12_0/0.5)]">
-            <button type="button" className={plastic} aria-label={ui.previousPage} title={ui.previousPage} disabled={at === 0} onClick={() => { if (fan) toggleFan(false); turnTo(book.at - 1); }}><ArrowLeft size={20} aria-hidden /></button>
-            <p role="status" className={`truncate px-1 text-center font-typed text-sm leading-tight ${spread ? 'w-96' : 'w-36 whitespace-normal'}`}>{title}</p>
-            <button type="button" className={plastic} aria-label={ui.nextPage} title={ui.nextPage} disabled={at === book.last} onClick={() => { if (fan) toggleFan(false); turnTo(book.at + 1); }}><ArrowRight size={20} aria-hidden /></button>
-            {(gl || !spread) && <button type="button" className={`${plastic} border-l border-walnut`} aria-pressed={fan} onClick={() => toggleFan()}>{fan ? <BookOpen size={20} aria-hidden /> : <GalleryHorizontal size={20} aria-hidden />}{ui.fan}</button>}
-            <button type="button" className={`${plastic} border-l border-walnut`} aria-label={ui.closeBinder} title={ui.closeBinder} onClick={onClose}><X size={20} aria-hidden /></button>
-          </div>
+          <Glass className="max-w-full text-base">
+            <GlassButton className="" aria-label={ui.previousPage} title={ui.previousPage} disabled={at === 0} onClick={() => leaf(book.at - 1)}><ArrowLeft size={20} aria-hidden /></GlassButton>
+            {numbers && <PageNumbers page={at + 1} total={book.last + 1} titleOf={titleAt} onPage={(page) => leaf(page - 1)} />}
+            {!numbers && <PageTitle title={title} at={at} />}
+            <GlassButton className="" aria-label={ui.nextPage} title={ui.nextPage} disabled={at === book.last} onClick={() => leaf(book.at + 1)}><ArrowRight size={20} aria-hidden /></GlassButton>
+            {numbers && <PageTitle title={title} at={at} wide />}
+            {(gl || !spread) && <GlassButton className="px-4 max-sm:px-3" filled={fan} aria-pressed={fan} onClick={() => toggleFan()}><Swap name={fan ? 'book' : 'fan'}>{fan ? <BookOpen size={20} aria-hidden /> : <GalleryHorizontal size={20} aria-hidden />}</Swap>{ui.fan}</GlassButton>}
+            <GlassButton className="" aria-label={ui.closeBinder} title={ui.closeBinder} onClick={onClose}><X size={20} aria-hidden /></GlassButton>
+          </Glass>
         </div>
       )}
     </motion.div>
+  );
+}
+
+/** The name of the open page; a new name comes in from the side the page came from. */
+function PageTitle({ title, at, wide }: { title: string; at: number; wide?: boolean }) {
+  const [last, setLast] = useState({ at, way: 1 });
+  if (last.at !== at) setLast({ at, way: at > last.at ? 1 : -1 });
+  return (
+    <p role="status" className={`overflow-hidden text-center font-typed text-sm leading-tight ${wide ? 'w-72 border-x border-kraft/25 px-3 py-1' : 'w-32'}`}>
+      <motion.span key={title} className="block pt-1" initial={{ opacity: 0, x: 18 * last.way }} animate={{ opacity: 1, x: 0 }} transition={spring.swap}>{title}</motion.span>
+    </p>
   );
 }
 

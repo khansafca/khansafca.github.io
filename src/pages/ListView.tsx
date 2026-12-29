@@ -1,15 +1,18 @@
+import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
 import {
   certifications, committees, contact, education, labels, organizations, profile, programs, projects, sections, thankYou, ui, work,
 } from '../content/portfolio';
+import { Glass, GlassLink } from '../controls/Glass';
 import { assetUrl, cv, downloads, homeUrl } from '../lib/assets';
 
 const link = 'text-wine underline underline-offset-4 hover:text-cocoa';
+const barItem = 'px-4 max-sm:px-3';
 const small = 'font-typed text-base text-walnut';
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-brass py-10">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-14 border-t border-brass py-10">
       <h2 id={`${id}-title`} className="mb-6 font-script text-5xl text-wine">{title}</h2>
       <div className="space-y-8">{children}</div>
     </section>
@@ -50,10 +53,12 @@ export function ListView() {
   const portrait = assetUrl(profile.photo);
   return (
     <main className="mx-auto max-w-3xl px-5 py-10 leading-relaxed">
-      <nav className="mb-10 flex flex-wrap gap-x-6 font-ui text-base">
-        <a href={homeUrl} className={`${link} inline-flex min-h-11 items-center`}>{ui.backToBox}</a>
-        <a href="#contact" className={`${link} inline-flex min-h-11 items-center`}>{ui.contact}</a>
-        {cv && <a href={cv.url} download className={`${link} inline-flex min-h-11 items-center`}>{ui.downloadCv}</a>}
+      <nav className="sticky top-2 z-10 mb-10 flex text-base max-sm:text-sm">
+        <Glass light>
+          <GlassLink className={barItem} href={homeUrl}><ArrowLeft size={18} aria-hidden />{ui.backToBox}</GlassLink>
+          <GlassLink className={barItem} href="#contact">{ui.contact}</GlassLink>
+          {cv && <GlassLink className={barItem} href={cv.url} download>{ui.downloadCv}</GlassLink>}
+        </Glass>
       </nav>
 
       <header className="mb-10">

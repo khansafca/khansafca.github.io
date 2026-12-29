@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ComponentType, type MouseEvent, type ComponentProps, type PointerEvent, type RefObject } from 'react';
 import type BinderType from '../binder/Binder';
+import type LaptopType from '../laptop/Laptop';
 import { layout } from '../content/layout';
 import { objectIds, objects, type ObjectId, type Point } from '../content/objects';
 import { ui } from '../content/portfolio';
@@ -13,8 +14,9 @@ import { objectAt, useAlphaMaps } from './hit';
 import { PackedBox } from './PackedBox';
 import { rotate } from './project';
 
-// The binder and its pages load when the folder is clicked for the first time.
+// The binder loads when the folder is clicked for the first time, the laptop when the mouse gets there.
 const loadBinder = () => import('../binder/Binder').then((module) => module.default);
+const loadLaptop = () => import('../laptop/Laptop');
 
 const barHeight = 48;
 const finger = 44; // smallest comfortable tap target, in px
@@ -38,6 +40,7 @@ export function OpenBox({ view, width, height, open, still, picked, onPick, onSo
   const [away, setAway] = useState<ObjectId>(); // stays set until a picked-up object is back in its place
   const [hint, setHint] = useState(false);
   const [Binder, setBinder] = useState<ComponentType<ComponentProps<typeof BinderType>>>();
+  const [Laptop, setLaptop] = useState<ComponentType<ComponentProps<typeof LaptopType>>>();
   const buttons = useRef<Partial<Record<ObjectId, HTMLButtonElement | null>>>({});
   const closeUp = useRef<HTMLDivElement>(null);
 
@@ -83,6 +86,12 @@ export function OpenBox({ view, width, height, open, still, picked, onPick, onSo
       loading.current = false;
       if (loaded) setBinder(() => loaded);
       else setAway(id);
+    } else if (id === 'laptop') {
+      loading.current = true;
+      const loaded = Laptop ?? (await loadLaptop().catch(() => undefined))?.default;
+      loading.current = false;
+      if (loaded) setLaptop(() => loaded); // the laptop stays in the box; the camera goes to it
+      else setAway(id);
     } else setAway(id); // the binder says itself when it has taken the folder's place
     setLifted(undefined);
     closeHint();
@@ -108,6 +117,7 @@ export function OpenBox({ view, width, height, open, still, picked, onPick, onSo
     if (event.pointerType !== 'mouse') return;
     const id = at(event.clientX, event.clientY);
     setLifted(id && objects[id].clickable ? id : undefined);
+    if (id === 'laptop' && lifted !== id) loadLaptop().then((module) => module.prepare(view), () => {}); // the mouse is on its way: get ready
   };
   const onClick = (event: MouseEvent) => {
     const { pointerType } = event.nativeEvent as globalThis.PointerEvent;
@@ -181,7 +191,12 @@ export function OpenBox({ view, width, height, open, still, picked, onPick, onSo
             <Binder from={held.from} width={width} height={height} still={still} onClose={() => onPick()} onSound={onSound} onShown={takeFolder} />
           </div>
         )}
-        {picked && !(picked === 'folder' && Binder) && held && (
+        {picked === 'laptop' && Laptop && held && (
+          <div key="laptop" ref={closeUp} role="dialog" aria-label={objects.laptop.hoverLabel} tabIndex={-1} className="absolute inset-0 z-10 outline-none">
+            <Laptop from={held.from} view={view} width={width} height={height} still={still} onClose={() => onPick()} />
+          </div>
+        )}
+        {picked && !(picked === 'folder' && Binder) && !(picked === 'laptop' && Laptop) && held && (
           <div key={picked} ref={closeUp} role="dialog" aria-label={objects[picked].hoverLabel} tabIndex={-1} onClick={() => onPick()} className="absolute inset-0 z-10 cursor-pointer outline-none">
             <motion.div className="absolute inset-0 bg-ink/65" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} />
             <motion.img src={assetUrl(objects[picked].image)} alt="" draggable={false}

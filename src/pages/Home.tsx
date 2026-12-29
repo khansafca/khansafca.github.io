@@ -1,15 +1,18 @@
-import { Sun, SunDim, Volume2, VolumeX } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { ArrowLeft, Sun, SunDim, Volume2, VolumeX } from 'lucide-react';
 import { Component, useCallback, useEffect, useMemo, useRef, useState, type ComponentProps, type ComponentType, type ReactNode } from 'react';
 import { Ambience } from '../ambience/Ambience';
 import { OpenBox } from '../box/OpenBox';
 import type { ObjectId } from '../content/objects';
 import { contact, profile, shipping, ui } from '../content/portfolio';
+import { Glass, GlassButton, GlassLink, spring, Swap } from '../controls/Glass';
+import { Notice } from '../controls/Notice';
 import { cv, listUrl } from '../lib/assets';
 import type DeskSceneType from '../scene/DeskScene';
 import { play, prepareSound, wakeSound, type Sound } from '../scene/sound';
 import { viewFor } from '../scene/view';
 
-const barItem = 'inline-flex min-h-11 min-w-11 items-center justify-center px-3 whitespace-nowrap max-sm:px-2 max-sm:text-sm hover:underline underline-offset-4 focus-visible:outline-kraft';
+const barItem = 'px-4 max-sm:px-2.5';
 
 function hasWebGL() {
   try {
@@ -118,19 +121,30 @@ export function Home() {
   const [width, height] = size ?? [0, 0];
   return (
     <main className="fixed inset-0 overflow-hidden bg-cocoa text-kraft">
-      <nav className="absolute top-0 right-0 z-20 flex flex-wrap justify-end bg-cocoa/85 font-ui text-base font-medium">
-        {picked && <button type="button" className={`${barItem} cursor-pointer`} onClick={() => setPicked(undefined)}>{ui.backToBox}</button>}
-        {phase !== 'open' && <button type="button" className={`${barItem} needs-js cursor-pointer`} onClick={open}>{ui.skip}</button>}
-        {cv && <a className={barItem} href={cv.url} download>{ui.downloadCv}</a>}
-        <a className={barItem} href={`mailto:${contact.email}`}>{ui.contact}</a>
-        <a className={barItem} href={listUrl}>{ui.viewAsList}</a>
-        <button type="button" className={`${barItem} needs-js cursor-pointer`} aria-label={ui.sound} aria-pressed={sound} onClick={toggleSound}>
-          {sound ? <Volume2 size={20} aria-hidden /> : <VolumeX size={20} aria-hidden />}
-        </button>
-        <button type="button" className={`${barItem} needs-js cursor-pointer`} aria-label={ui.ambientLight} title={ui.ambientLight} aria-pressed={ambient} onClick={toggleAmbient}>
-          {ambient ? <Sun size={20} aria-hidden /> : <SunDim size={20} className="opacity-60" aria-hidden />}
-        </button>
+      <nav className="absolute top-1 right-1 z-20 flex flex-wrap justify-end gap-1.5 text-base max-sm:gap-1 max-sm:text-sm sm:top-2 sm:right-2">
+        <AnimatePresence initial={false}>
+          {picked && (
+            <Glass key="back" initial={{ opacity: 0, x: 24, scale: 0.85 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0, x: 24, scale: 0.85 }} transition={spring.swap}>
+              <GlassButton className={barItem} onClick={() => setPicked(undefined)}><ArrowLeft size={18} className="max-sm:hidden" aria-hidden />{ui.backToBox}</GlassButton>
+            </Glass>
+          )}
+        </AnimatePresence>
+        <Glass>
+          {phase !== 'open' && <GlassButton className={`${barItem} needs-js`} onClick={open}>{ui.skip}</GlassButton>}
+          {cv && <GlassLink className={barItem} href={cv.url} download>{ui.downloadCv}</GlassLink>}
+          <GlassLink className={barItem} href={`mailto:${contact.email}`}>{ui.contact}</GlassLink>
+          <GlassLink className={barItem} href={listUrl}>{ui.viewAsList}</GlassLink>
+        </Glass>
+        <Glass className="needs-js">
+          <GlassButton className="" aria-label={ui.sound} title={ui.sound} aria-pressed={sound} onClick={toggleSound}>
+            <Swap name={sound ? 'on' : 'off'}>{sound ? <Volume2 size={20} aria-hidden /> : <VolumeX size={20} className="opacity-70" aria-hidden />}</Swap>
+          </GlassButton>
+          <GlassButton className="" aria-label={ui.ambientLight} title={ui.ambientLight} aria-pressed={ambient} onClick={toggleAmbient}>
+            <Swap name={ambient ? 'on' : 'off'}>{ambient ? <Sun size={20} aria-hidden /> : <SunDim size={20} className="opacity-70" aria-hidden />}</Swap>
+          </GlassButton>
+        </Glass>
       </nav>
+      <Notice show={phase === 'sealed'} />
 
       <div className={ready || phase === 'open' ? 'sr-only' : 'absolute inset-0 grid place-content-center gap-4 p-6 text-center'}>
         <h1 className="font-script text-5xl leading-tight sm:text-7xl">

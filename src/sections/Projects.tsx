@@ -44,35 +44,38 @@ export const ProjectResult = ({ group }: { group: Group }) => (
   </>
 );
 
+/** One project from top to bottom: in the list of the binder's section and in a window on the laptop. */
+export const ProjectCase = ({ project, i = 0 }: { project: Project; i?: number }) => (
+  <>
+    <ProjectHead project={project} turn={i % 2 ? 0.3 : -0.4} />
+    <div className="mt-5"><ProjectTools project={project} /></div>
+    <div className="mt-5"><ProjectText project={project} /></div>
+    {project.stats && <dl className="mt-7 flex flex-wrap gap-x-12 gap-y-5">{project.stats.map((stat) => <ProjectStat key={stat.label} stat={stat} />)}</dl>}
+    {project.results && (
+      <div className="mt-8 grid gap-6 @2xl:grid-cols-2">
+        {project.results.map((group, n) => <Slip key={group.heading} turn={n ? 0.8 : -0.9}><ProjectResult group={group} /></Slip>)}
+      </div>
+    )}
+    {project.visuals?.some((visual) => assetUrl(visual.src)) && (
+      <div className="mt-10 grid gap-10 @2xl:grid-cols-2">
+        {project.visuals.map((visual, n) => assetUrl(visual.src) && (
+          <div key={visual.src}>
+            <Photo src={visual.src} caption={visual.caption} turn={n ? 1.2 : -1.4} ratio="auto" />
+            <p className="mt-3 text-sm"><Tag>{visual.caption}</Tag></p>
+          </div>
+        ))}
+      </div>
+    )}
+    {project.links?.map((item) => <p key={item.url} className="mt-4"><a href={item.url} className={`${paperLink} inline-flex min-h-11 items-center`}>{item.label}</a></p>)}
+  </>
+);
+
 export function Projects() {
   return (
     <>
       <Script>{sections.projects}</Script>
       <div className="mt-12 space-y-16">
-        {projects.map((project, i) => (
-          <article key={project.id} className={i ? 'border-t border-brass/70 pt-12' : ''}>
-            <ProjectHead project={project} turn={i % 2 ? 0.3 : -0.4} />
-            <div className="mt-5"><ProjectTools project={project} /></div>
-            <div className="mt-5"><ProjectText project={project} /></div>
-            {project.stats && <dl className="mt-7 flex flex-wrap gap-x-12 gap-y-5">{project.stats.map((stat) => <ProjectStat key={stat.label} stat={stat} />)}</dl>}
-            {project.results && (
-              <div className="mt-8 grid gap-6 @2xl:grid-cols-2">
-                {project.results.map((group, n) => <Slip key={group.heading} turn={n ? 0.8 : -0.9}><ProjectResult group={group} /></Slip>)}
-              </div>
-            )}
-            {project.visuals?.some((visual) => assetUrl(visual.src)) && (
-              <div className="mt-10 grid gap-10 @2xl:grid-cols-2">
-                {project.visuals.map((visual, n) => assetUrl(visual.src) && (
-                  <div key={visual.src}>
-                    <Photo src={visual.src} caption={visual.caption} turn={n ? 1.2 : -1.4} ratio="auto" />
-                    <p className="mt-3 text-sm"><Tag>{visual.caption}</Tag></p>
-                  </div>
-                ))}
-              </div>
-            )}
-            {project.links?.map((item) => <p key={item.url} className="mt-4"><a href={item.url} className={`${paperLink} inline-flex min-h-11 items-center`}>{item.label}</a></p>)}
-          </article>
-        ))}
+        {projects.map((project, i) => <article key={project.id} className={i ? 'border-t border-brass/70 pt-12' : ''}><ProjectCase project={project} i={i} /></article>)}
       </div>
     </>
   );

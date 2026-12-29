@@ -15,10 +15,10 @@ Claude Code: check the site against every rule below in phase 9. Khansa: check i
 - Small imperfections: a tape edge lifted, a crease on the shipping label, a scuffed box corner.
 
 ## Style
-- Only the nine palette colours. No purple-blue gradients, no glassmorphism, no neon glows, no drop shadows that ignore the light direction.
+- Only the nine palette colours. No purple-blue gradients, no glassmorphism (one exception, chosen by Khansa: the on-screen controls in src/controls/ are glass; papers, cards and objects never are), no neon glows, no drop shadows that ignore the light direction.
 - Fonts: Pinyon Script, Cormorant Garamond, Special Elite, Hanken Grotesk. No Inter/Poppins defaults.
 - No emoji. Lucide icons only in on-screen controls, never on objects.
-- Rounded corners only where the real object is rounded.
+- Rounded corners only where the real object is rounded (the glass controls are).
 
 ## Motion
 - Springs with weight: paper light and quick, laptop heavy and slow, flaps with a slight overshoot. No linear easing, no fade-up-on-scroll.
