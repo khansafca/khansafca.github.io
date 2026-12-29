@@ -1,0 +1,8 @@
+Phase 7 — the other clickable objects. Each uses the shared section component and has its own motion; none reuse the same modal layout.
+- Business card → About Me: the card flips in 3D; the back shows About Me, email, LinkedIn and Save contact (.vcf made in the browser).
+- Name tag → Work Experience: the lanyard swings (a small spring), the badge lifts toward the camera and flips over to Work Experience. The badge front shows my photo from public/assets/legacy/portrait.jpg, "Hi, my name is Khansa" and "Onboarding 'Mandiri", drawn over the badge area of the image.
+- Phone → Organizational Experience: the phone lifts and lights up; its screen (the blank area of my phone image) shows an app-like screen with three tabs: Organizations, Committees & Events, Programs Outside University. Scroll inside the screen.
+- USB drive → Certificates: the drive slides out a little, a small file explorer opens, listing the certificates from portfolio.ts; files open or download only if they exist in public/files/ (src/content/files.ts).
+- Shirt and tie → Education: the shirt lifts slightly and a garment label card slides out from under the collar, showing Education (school, programme, dates, GPA) with the UNJ logo.
+- Earphones → Music Player: the earphones lift and untangle a little, and a small vintage player opens (play/pause, next, previous, progress bar, volume, track title). Tracks are listed in src/content/music.ts (title, artist, file in public/music/, licence) and only music I have the right to use goes there. Nothing plays until I press play; the HR bar's Sound switch mutes it. If music.ts has no tracks, the earphones are not clickable.
+- Pen and glasses: decoration only, no interaction.

@@ -1,0 +1,46 @@
+# dependencies and builds
+node_modules/
+dist/
+.ssr/
+*.local
+*.tsbuildinfo
+
+# private
+.env
+.env.*
+*.pem
+
+# macOS
+.DS_Store
+
+# folders added by the Higgsfield skills installer
+.adal/
+.agents/
+.aider-desk/
+.bob/
+.claude/skills/
+.claude/settings.local.json
+.codeartsdoer/
+.codebuddy/
+.codemaker/
+.continue/
+.forge/
+.inferencesh/
+.jazz/
+.kode/
+.lingma/
+.moxby/
+.neovate/
+.terramind/
+.tinycloud/
+.trae/
+/data/
+skills-lock.json
+
+# full-size source photos, never published
+originals/
+
+# Reference videos stay on this computer
+docs/reference/*.mov
+docs/reference/*.mp4
+docs/reference/*.webm 
