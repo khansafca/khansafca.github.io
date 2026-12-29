@@ -39,3 +39,8 @@ skills-lock.json
 
 # full-size source photos, never published
 originals/
+
+# Reference videos stay on this computer
+docs/reference/*.mov
+docs/reference/*.mp4
+docs/reference/*.webm 

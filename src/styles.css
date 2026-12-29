@@ -29,3 +29,27 @@
     outline-offset: 3px;
   }
 }
+
+/* Ambient light (settings: src/content/ambience.ts). The videos lie over the box with a blend mode set in Ambience.tsx. */
+.ambient-layer {
+  pointer-events: none;
+}
+/* The border between the closed-box and the open-box light; registered so that it can fade. */
+@property --hole { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --edge { syntax: '<number>'; inherits: false; initial-value: 1; }
+@starting-style {
+  .ambient-layer { opacity: 0 !important; } /* stronger than the final opacity, which is set inline */
+}
+
+/* Paper fibres, multiplied over whatever palette colour the paper has. */
+.paper-grain {
+  background-image: url('/assets/folder/paper.webp');
+  background-size: 420px;
+  background-blend-mode: multiply;
+}
+/* A postage-stamp edge: round bites of 16 px along all four sides. */
+.stamp-edge {
+  --bite: radial-gradient(circle 5px at 50% 50%, #0000 97%, #000);
+  mask: var(--bite) -8px -8px / 16px 16px round, linear-gradient(#000 0 0) center / calc(100% - 16px) calc(100% - 16px) no-repeat;
+}
+.stamp-shadow { filter: drop-shadow(2px 4px 4px rgb(12 12 0 / 0.35)); }

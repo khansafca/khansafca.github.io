@@ -52,6 +52,7 @@ export const education = [
     period: 'September 2021 - October 2025', // fixed: Oktober
     gpa: '3.66/4.00',
     logo: 'assets/legacy/unj_sticker.png',
+    stamp: 'UNJ · PHYSICS · 2025',
   },
 ];
 
@@ -59,6 +60,7 @@ export const work = [
   {
     role: 'Remittance Data Management Intern',
     company: 'PT Bank Mandiri (Persero) Tbk',
+    logo: 'assets/legacy/mandiri_sticker.png',
     period: 'August 2026 - February 2027',
     photos: [
       { src: 'assets/legacy/snap-mandiri.jpg', caption: 'Onboarding' },
@@ -217,13 +219,36 @@ export const thankYou = {
   closing: ["let's talk", 'see you soon'],
 };
 
+// The typed label on each object: what it holds, not what it is.
+export const inTheBox = {
+  laptop: 'Projects',
+  nametag: 'Work Experience',
+  card: 'About Me',
+  phone: 'Organizational Experience',
+  usb: 'Certificates',
+  shirt: 'Education',
+  earphones: 'Music Player',
+  folder: 'Portfolio 2027', // everything together
+};
+
 export const ui = {
   downloadCv: 'Download CV',
   contact: 'Contact',
   backToBox: 'Back to box',
   skip: 'Skip animation',
   viewAsList: 'View as list',
-  hint: 'Everything in the box is clickable — try the folder or the laptop.',
+  sound: 'Sound',
+  ambientLight: 'Ambient light',
+  insideTheBox: 'Inside the box',
+  closeHint: 'Close this tip',
+  openBinder: 'Open the binder',
+  closeBinder: 'Close binder',
+  fan: 'Fan',
+  binderHint: 'Drag to turn it. Click to open.',
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
+  contents: 'Contents',
+  hint: 'Almost everything in the box is clickable — try the binder or the laptop.',
 };
 
 // Section titles and small field labels used on the "View as list" page and, later, in the box.

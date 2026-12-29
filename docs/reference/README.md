@@ -5,6 +5,9 @@ Made in ChatGPT. They show how the open box should look; they are never used on 
 | File | Size | Status |
 |---|---|---|
 | desktop-draft.png | 1448 × 1086 | First draft. The phone is warped, the keyboard letters are garbled and the folder is cut off at the bottom. Replace with desktop.png |
+| portrait-draft.png | 941 × 1672 | In use: the tablet and phone positions in layout.ts were measured from it. It lines up with box-portrait.webp |
+| desktop-draft-motion.mov | 1746 × 982 | In use: the desktop positions were measured from its first frame. Also shows moving window light |
+| portrait-draft-motion.mp4 | 1080 × 1920 | The portrait picture with moving window light |
 | desktop.png | 1440 × 900 | To make |
 | tablet.png | 834 × 1194 | To make |
 | phone.png | 390 × 844 | To make |

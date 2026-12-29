@@ -3,7 +3,8 @@ Read src/content/objects.ts and src/content/layout.ts. Place all 10 objects insi
 If an object's image is missing from public/assets/objects/, draw a placeholder: a rounded rectangle at the object's real-world proportions (objects.ts), in a muted tone from the palette, with its label typed in Special Elite. Replacing the placeholder must only need the WebP to be added.
 The box photo and the floor position come from src/content/scene.ts. The name tag is shown exactly as in nametag.webp.
 Objects sit at slightly different heights by z; each casts a soft shadow from the top-left light.
-Hover: lift, bigger softer shadow, a typed label naming the object. Only clickable objects get the pointer cursor, keyboard focus and a real accessible button.
+Hover on an object that holds something: it lifts, its shadow grows and softens, and a small typed label (Special Elite) says what is inside, not what the object is: laptop "Projects", name tag "Work Experience", business card "About Me", phone "Organizational Experience", USB drive "Certificates", shirt and tie "Education", earphones "Music Player", folder "Portfolio 2027" (everything together). The words live in inTheBox in src/content/portfolio.ts.
+These eight get the pointer cursor, keyboard focus and a real accessible button named with the same label. The glasses and the pen are packing details: no label, no lift, no pointer cursor, no keyboard focus, not clickable.
 Add the one-time hint and the full HR shortcut bar.
 
 Layout editor (dev only, like the #edit editor on my old site):

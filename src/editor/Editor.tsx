@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
-import { floorRect, objectSize, PackedBox } from '../box/PackedBox';
+import { Ambience } from '../ambience/Ambience';
+import { floorRect, objectSize } from '../box/geometry';
+import { objectAt, useAlphaMaps } from '../box/hit';
+import { PackedBox } from '../box/PackedBox';
 import { rotate } from '../box/project';
 import { layout, type Layout, type Placement } from '../content/layout';
 import { objectIds, objects, type ObjectId, type Point } from '../content/objects';
+import { ui } from '../content/portfolio';
 import { screenPx, screens, type Screen } from '../content/scene';
-import { assetUrl } from '../lib/assets';
+import { PagesEditor } from './PagesEditor';
 
 const references = import.meta.glob<string>('/docs/reference/*.png', { query: '?url', import: 'default', eager: true });
 
@@ -12,44 +16,23 @@ const references = import.meta.glob<string>('/docs/reference/*.png', { query: '?
 const draftFloor = { x: 172, y: 148, w: 1078, h: 844, iw: 1448, ih: 1086 };
 
 function findReference(screen: Screen) {
-  for (const name of [screen, `layout-${screen}`, `${screen}-draft`]) {
+  for (const name of [screen, `layout-${screen}`, screen === 'desktop' ? 'desktop-draft' : 'portrait-draft']) {
     const url = references[`/docs/reference/${name}.png`];
     if (url) return { name: `${name}.png`, url, draft: name === 'desktop-draft' };
   }
 }
 
-const round = (value: number) => Math.round(value * 10) / 10;
-const button = 'min-h-9 border border-walnut px-3 py-1 hover:bg-linen disabled:opacity-40 aria-pressed:bg-wine aria-pressed:text-kraft';
+export const round = (value: number) => Math.round(value * 10) / 10;
+export const button = 'min-h-9 border border-walnut px-3 py-1 hover:bg-linen disabled:opacity-40 aria-pressed:bg-wine aria-pressed:text-kraft';
 
-/** Small copies of the images, to tell whether a click hits the object or a see-through part. */
-function useAlphaMaps() {
-  const maps = useRef<Partial<Record<ObjectId, ImageData>>>({});
-  useEffect(() => {
-    for (const id of objectIds) {
-      const url = assetUrl(objects[id].image);
-      if (!url) continue;
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 200;
-        canvas.height = Math.round((200 * img.naturalHeight) / img.naturalWidth);
-        const context = canvas.getContext('2d', { willReadFrequently: true })!;
-        context.drawImage(img, 0, 0, canvas.width, canvas.height);
-        maps.current[id] = context.getImageData(0, 0, canvas.width, canvas.height);
-      };
-      img.src = url;
-    }
-  }, []);
-  return maps;
-}
-
-export function Editor() {
+export function LayoutEditor({ active, choose }: { active: boolean; choose: ReactNode }) {
   const [saved, setSaved] = useState<Layout>(layout);
   const [draft, setDraft] = useState<Layout>(layout);
   const [screen, setScreen] = useState<Screen>('desktop');
   const [selected, setSelected] = useState<ObjectId | null>(null);
   const [showReference, setShowReference] = useState(false);
   const [showAreas, setShowAreas] = useState(false);
+  const [showLight, setShowLight] = useState(true);
   const [status, setStatus] = useState('');
   const [room, setRoom] = useState<[number, number]>([800, 600]);
   const roomRef = useRef<HTMLDivElement>(null);
@@ -91,17 +74,7 @@ export function Editor() {
   };
   const centre = (p: Placement): Point => [(p.x / 100 - 0.5) * floor.w, (p.y / 100 - 0.5) * floor.h];
 
-  const hit = (point: Point) =>
-    [...objectIds].sort((a, b) => placements[b].z - placements[a].z).find((id) => {
-      const p = placements[id];
-      const [w, h] = objectSize(id, p, floor.w);
-      const [cx, cy] = centre(p);
-      const [x, y] = rotate([point[0] - cx, point[1] - cy], -p.rot);
-      const u = x / w + 0.5, v = y / h + 0.5;
-      if (u < 0 || v < 0 || u >= 1 || v >= 1) return false;
-      const map = alpha.current[id];
-      return !map || map.data[(Math.floor(v * map.height) * map.width + Math.floor(u * map.width)) * 4 + 3] > 20;
-    });
+  const hit = (point: Point) => objectAt(point, placements, floor, alpha);
 
   const track = (event: ReactPointerEvent, move: (point: Point) => void) => {
     const target = event.currentTarget;
@@ -157,6 +130,7 @@ export function Editor() {
   };
 
   useEffect(() => {
+    if (!active) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLInputElement) return;
       if (event.key === 'Escape') return setSelected(null);
@@ -167,7 +141,7 @@ export function Editor() {
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [selected, change]);
+  }, [selected, change, active]);
 
   const save = async () => {
     setStatus('Saving…');
@@ -206,9 +180,10 @@ export function Editor() {
   ));
 
   return (
-    <div className="flex h-dvh bg-kraft font-ui text-sm font-normal text-cocoa">
+    <div className={`${active ? 'flex' : 'hidden'} h-dvh bg-kraft font-ui text-sm font-normal text-cocoa`}>
       <aside className="flex w-72 shrink-0 flex-col gap-4 overflow-y-auto border-r border-brass p-4">
         <h1 className="font-typed text-lg">Layout editor</h1>
+        {choose}
         <div className="flex" role="group" aria-label="Screen size">
           {screens.map((name) => <button key={name} type="button" className={button} aria-pressed={screen === name} onClick={() => setScreen(name)}>{name}</button>)}
         </div>
@@ -218,6 +193,9 @@ export function Editor() {
         </label>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={showAreas} onChange={(e) => setShowAreas(e.target.checked)} /> Show text areas
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={showLight} onChange={(e) => setShowLight(e.target.checked)} /> {ui.ambientLight}
         </label>
         <div className="flex flex-col border border-brass" role="group" aria-label="Objects, top first">
           {[...objectIds].sort((a, b) => placements[b].z - placements[a].z).map((id) => (
@@ -253,10 +231,27 @@ export function Editor() {
         <div ref={roomRef} className="size-full overflow-hidden">
           <div ref={stageRef} data-stage onPointerDown={startMove} className="cursor-move touch-none select-none"
             style={{ width, height, transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
-            <PackedBox screen={screen} placements={placements} width={width} height={height} showAreas={showAreas} fade={showReference && !!reference} under={under} over={selection} />
+            <PackedBox screen={screen} placements={placements} width={width} height={height} showAreas={showAreas} fade={showReference && !!reference} under={under} over={selection}
+              light={showLight && <Ambience key={screen} box="open" screen={screen} width={width} height={height} still={matchMedia('(prefers-reduced-motion: reduce)').matches} sharpness={devicePixelRatio} />} />
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+/** The /#edit page: arrange the objects in the box, or the pages of the binder. Both keep their unsaved changes. */
+export function Editor() {
+  const [what, setWhat] = useState<'box' | 'pages'>('box');
+  const choose = (
+    <div className="flex" role="group" aria-label="What to edit">
+      {(['box', 'pages'] as const).map((name) => <button key={name} type="button" className={button} aria-pressed={what === name} onClick={() => setWhat(name)}>{name === 'box' ? 'Box' : 'Binder pages'}</button>)}
+    </div>
+  );
+  return (
+    <>
+      <LayoutEditor active={what === 'box'} choose={choose} />
+      <PagesEditor active={what === 'pages'} choose={choose} />
+    </>
   );
 }

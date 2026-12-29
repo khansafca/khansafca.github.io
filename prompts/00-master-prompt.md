@@ -31,29 +31,33 @@ SCENE 2 — UNPACKING
 
 SCENE 3 — INSIDE THE BOX
 Objects: laptop, document folder, smartphone, business card, name tag on a lanyard, folded white shirt with a necktie, eyeglasses, earphones, pen, USB flash drive. Exactly these 10.
-- Every object uses its image. Code only draws real text inside the areas measured in src/content/objects.ts (laptop screen, phone screen, back of the business card) and the folder's papers. The name tag's photo and text stay exactly as they are in nametag.webp; never draw over them.
-- Hover: object lifts slightly, its shadow grows, a small typed label names it.
-- Clickable (each with its own interaction):
-  • Document folder → folder opens, tabbed papers slide out: About Me, Work Experience, Education, Organizations, Committees & Events, Programs Outside University, Certifications, Download CV, Thank You (always the last paper). Each paper opens in a clean reading view.
-  • Laptop → screen wakes, then the camera swings from the top-down view to sitting in front of the laptop. The screen shows a desktop (drei <Html transform>) with one folder per project in portfolio.ts. Each opens a case-study window: title, organisation, problem, what I built, tools, results (only figures already in portfolio.ts), visuals, links. A close button returns the camera to the top-down view.
-  • Smartphone → phone lifts and lights up with a contact screen: WhatsApp, email, LinkedIn, GitHub, all working links, and one short thank-you line from portfolio.ts.
-  • Business card → flips to the back: name, title, tagline, email, LinkedIn, "Save contact" (generates a .vcf).
-  • Name tag → swings on its lanyard and shows nametag.webp up close, unchanged, with "Hi, my name is Khansa" and her interests as real text beside it.
-  • USB drive → a small file explorer listing only files that exist in public/files/.
-- The other objects are hover-label only until content exists.
+- Every object uses its image. Code only draws real text inside the areas measured in src/content/objects.ts (laptop screen, phone screen, back of the business card), the back of the name tag and the binder's pages. The name tag's photo and text stay exactly as they are in nametag.webp; never draw over them.
+- Hover on an object that holds something: it lifts, its shadow grows and softens, and a small typed label (Special Elite) says what is inside, not what the object is: laptop "Projects", name tag "Work Experience", business card "About Me", phone "Organizational Experience", USB drive "Certificates", shirt and tie "Education", earphones "Music Player", folder "Portfolio 2027" (everything together). These are the hoverLabel values in src/content/objects.ts; the words live in inTheBox in src/content/portfolio.ts.
+- Clickable, these eight (each with its own interaction):
+  • Folder, "Portfolio 2027" → a 3D ring binder with every section, in this order: About Me, Work Experience, Projects, Education, Organizations, Committees & Events, Programs Outside University, Certifications, Download CV, Thank You (always last). Pages turn with a real bend; see prompts/05-portfolio-2027-binder.md.
+  • Laptop, "Projects" → screen wakes, then the camera swings from the top-down view to sitting in front of the laptop. The screen shows a desktop with one folder per project in portfolio.ts. Each opens a case-study window: title, organisation, problem, what I built, tools, results (only figures already in portfolio.ts), visuals, links. A close button returns the camera to the top-down view.
+  • Business card, "About Me" → flips: About Me, plus email, LinkedIn and "Save contact" (generates a .vcf).
+  • Name tag, "Work Experience" → swings on its lanyard, then the badge flips over to Work Experience. Its front stays exactly as in nametag.webp.
+  • Phone, "Organizational Experience" → lifts and lights up: Organizations, Committees & Events, Programs Outside University.
+  • USB drive, "Certificates" → a small file explorer with the certifications from portfolio.ts; a certificate can be opened only when its file exists in public/files/.
+  • Shirt and tie, "Education" → a garment label card slides out from under the collar.
+  • Earphones, "Music Player" → a small music player. Only tracks I have the right to use, listed in src/content/music.ts. Nothing plays until the visitor presses play.
+- Every section is built once in src/sections/ and shown both by its object and by Portfolio 2027.
+- Contact details are always reachable from the bar's Contact button and the Thank You page.
+- The glasses and the pen are packing details: no label, no lift, no pointer cursor, no keyboard focus, not clickable.
 
 ALWAYS VISIBLE (HR shortcuts)
 A slim bar with: Download CV, Contact, Back to box, Skip animation, Sound on/off, and "View as list" which opens a plain accessible page with all content in order (also the no-JavaScript and reduced-motion fallback).
-A one-time hint after the box opens: "Everything in the box is clickable — try the folder or the laptop." Dismissible.
+A one-time hint after the box opens: "Almost everything in the box is clickable — try the folder or the laptop." Dismissible.
 
 RESPONSIVE
 - Desktop: full box with all objects, top-down.
 - Tablet: same composition scaled; keep proportions.
-- Phone (portrait): the box fills the width; tap targets at least 44 × 44 px; the laptop opens straight into its desktop as a full-screen view instead of the camera swing; a swipeable shelf of the clickable objects under the box as a second way in.
+- Phone (portrait): the box fills the width; tap targets at least 44 × 44 px; the laptop opens straight into its desktop as a full-screen view instead of the camera swing; a swipeable shelf of the eight clickable objects under the box, with the same labels, as a second way in.
 - prefers-reduced-motion: no camera moves or flap animation; fades only.
 
 PERFORMANCE AND QUALITY
-- First load under 3 MB on the arrival scene; lazy-load the laptop and folder content.
+- First load under 3 MB on the arrival scene; lazy-load the laptop and binder content.
 - Device pixel ratio capped at 2 (1.5 on phones). 60 fps on a mid-range laptop.
 - Lighthouse accessibility 95 or higher. Every clickable object is a real button with a label and keyboard focus (Tab moves between objects, Enter opens, Esc closes).
 - Content stays in src/content/portfolio.ts; components never hard-code portfolio text.

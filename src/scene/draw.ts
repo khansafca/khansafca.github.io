@@ -253,12 +253,51 @@ export function drawTape(length: number) {
   });
 }
 
-/** Dark, soft patch where the box meets the desk. */
-export function drawContactShadow(w: number, d: number, spread: number) {
-  const texture = canvas((w + spread * 2) / 4, (d + spread * 2) / 4, (c) => {
-    c.filter = `blur(${(spread / 4) * 0.35 * px}px)`;
-    c.fillStyle = 'rgb(12 12 0 / 0.75)';
-    c.fillRect(spread / 4, spread / 4, w / 4, d / 4);
+/** The pale, sticky side of the tape, or the blank back of a sheet; `margin` is left empty all round. */
+export function drawBack(w: number, h: number, margin = 0) {
+  const random = seeded(29);
+  return canvas(w, h, (c) => {
+    c.beginPath();
+    c.rect(margin, margin, w - margin * 2, h - margin * 2);
+    c.clip();
+    c.fillStyle = color.kraft;
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = 'rgb(176 138 77 / 0.3)';
+    c.fillRect(0, 0, w, h);
+    // faint fibres pulled off the cardboard
+    for (let i = 0; i < w * h * 0.5; i++) {
+      c.fillStyle = `rgb(107 74 50 / ${0.04 + random() * 0.12})`;
+      c.fillRect(random() * w, random() * h, 0.2 + random() * 1.2, 0.03 + random() * 0.06);
+    }
   });
+}
+
+/** Blurs whatever `paint` draws into a soft dark shape. Uses canvas shadows because Safari has no canvas blur. */
+function softShape(w: number, h: number, blur: number, density: number, paint: (c: CanvasRenderingContext2D) => void) {
+  const element = document.createElement('canvas');
+  element.width = Math.ceil(w);
+  element.height = Math.ceil(h);
+  const c = element.getContext('2d')!;
+  c.shadowColor = `rgb(12 12 0 / ${density})`;
+  c.shadowBlur = blur;
+  c.shadowOffsetX = element.width * 2; // the shape itself is drawn off to the side
+  c.translate(-element.width * 2, 0);
+  paint(c);
+  const texture = new CanvasTexture(element);
+  texture.colorSpace = SRGBColorSpace;
   return texture;
+}
+
+/** Dark, soft patch where the box meets the desk. */
+export const drawContactShadow = (w: number, d: number, spread: number) =>
+  softShape((w + spread * 2) * 6, (d + spread * 2) * 6, spread * 4.5, 0.75, (c) => c.fillRect(spread * 6, spread * 6, w * 6, d * 6));
+
+/** The shadow under the rolled-up tape, `length` cm long. The drawing has 1.5 cm of room all round. */
+export const drawRollShadow = (length: number) =>
+  softShape(5 * 16, (length + 3) * 16, 18, 0.7, (c) => c.fillRect(24, 24, 2 * 16, length * 16));
+
+/** Soft shadow in the shape of a cut-out object. The drawing is 1.2 times the object's size. */
+export function drawObjectShadow(image: HTMLImageElement) {
+  const w = 220, h = (w * image.naturalHeight) / image.naturalWidth;
+  return softShape(w * 1.2, h * 1.2, 9, 0.6, (c) => c.drawImage(image, w * 0.1, h * 0.1, w, h));
 }

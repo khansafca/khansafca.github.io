@@ -9,23 +9,27 @@ The words, palette and fonts are the same as her current site (khansafca.github.
 Recruiters and hiring managers in banking, data and ML roles. They are busy. They must find the CV, email and one project result within 10 seconds, even if they never click the box. That is why the HR shortcut bar and the "View as list" page exist.
 
 ## Objects and what they hold
-| Object | Interaction | Content (portfolio.ts) |
-|---|---|---|
-| Document folder | opens, tabbed papers fan out | about, work, education, organizations, committees, programs, certifications, CV, thankYou (last paper) |
-| Laptop | wakes, camera swings to the front, desktop | projects |
-| Smartphone | lifts, lights up | contact, one short thankYou line |
-| Business card | flips | profile + contact + .vcf |
-| Name tag on lanyard | swings | nameTag, interests |
-| USB drive | file explorer | files.ts |
-| Shirt and tie, glasses, earphones, pen | hover label only | none yet |
+| Object | Hover label | Interaction | Sections (src/sections/) |
+|---|---|---|---|
+| Folder | Portfolio 2027 | 3D ring binder with turning pages | all of them, plus Download CV; Thank You is always last |
+| Laptop | Projects | wakes, camera swings to the front, desktop | Projects |
+| Business card | About Me | flips | AboutMe, Contact (email, LinkedIn, Save contact .vcf) |
+| Name tag on lanyard | Work Experience | swings, the badge flips over | WorkExperience |
+| Phone | Organizational Experience | lifts, lights up | Organizations, Committees, Programs |
+| Shirt and tie | Education | a garment label card slides out from under the collar | Education |
+| USB drive | Certificates | small file explorer | Certifications, files.ts |
+| Earphones | Music Player | small music player | music.ts, tracks still needed |
+| Glasses, pen | none | none, decoration | none |
+
+Contact details stay reachable from the bar's Contact button and the Thank You page.
 
 ## Moodboard (docs/moodboard)
 | File | What to take from it |
 |---|---|
-| 01 | Desk scene from above: an open notebook with personal objects around it; the warm wood and real shadows |
+| 01 | Desk scene from above: an open book with personal objects around it; the warm wood and real shadows |
 | 02 | Collage CV: torn paper, tags, washi tape, screenshots pinned on paper |
 | 03 | Red case-file binder with a typed label (case no., status, access level): use for the shipping label and folder cover typography |
-| 04 | Exam desk from above: laptop, stacked papers, sticky notes, pens. Shows how dense and natural a real top-down desk is |
+| 04 | Exam desk from above: laptop, stacked papers, pens. Shows how dense and natural a real top-down desk is |
 | 05 | Folded white shirt with a striped tie: the shirt-and-tie object, photographed straight down on a plain ground |
 | 06 | Kraft folder with clipped calendar, polaroids and notes: the folder's inside |
 | 07 | Kraft folder with a blue document and an ID card on a lanyard: documents and the name tag |
